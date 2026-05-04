@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Formation Le Courage Managérial - Réconcilier bienveillance et exigence. Formation présentielle de 4 heures pour managers intermédiaires.">
+    <title>Le Courage Managérial | Valeurs & Talents</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --vert: #94c11f;
+            --marron: #473c32;
+            --orange: #ee7601;
+            --gris-clair: #f5f5f5;
+            --gris-moyen: #e0e0e0;
+            --texte: #333333;
+        }
+
+        body {
+            font-family: Calibri, 'Segoe UI', Tahoma, sans-serif;
+            line-height: 1.7;
+            color: var(--texte);
+            background-color: #ffffff;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--marron) 0%, var(--marron) 60%, var(--vert) 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><path fill="rgba(148,193,31,0.1)" d="M0,200 Q300,100 600,200 T1200,200 L1200,400 L0,400 Z"/></svg>') no-repeat center bottom;
+            background-size: cover;
+            opacity: 0.3;
+        }
+
+        .logo-container {
+            position: relative;
+            z-index: 2;
+            margin-bottom: 2rem;
+        }
+
+        .logo-container img {
+            max-width: 200px;
+            height: auto;
+            filter: brightness(0) invert(1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header .subtitle {
+            font-size: 1.4rem;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .info-item::before {
+            content: '●';
+            color: var(--orange);
+            font-size: 1.5rem;
+        }
+
+        /* Container principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 0;
+        }
+
+        section:nth-child(even) {
+            background-color: var(--gris-clair);
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            color: var(--marron);
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--vert), var(--orange));
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: var(--marron);
+            margin-bottom: 1rem;
+        }
+
+        /* Objectifs */
+        .objectifs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .objectif-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 5px solid var(--vert);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .objectif-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .objectif-card h3 {
+            color: var(--vert);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Accordéon Programme */
+        .accordion {
+            margin-top: 2rem;
+        }
+
+        .accordion-item {
+            background: white;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .accordion-header {
+            background: var(--marron);
+            color: white;
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .accordion-header:hover {
+            background: #5a4d42;
+        }
+
+        .accordion-header .icon {
+            transition: transform 0.3s ease;
+            font-size: 1.5rem;
+            color: var(--vert);
+        }
+
+        .accordion-header.active .icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            background: white;
+        }
+
+        .accordion-content.active {
+            max-height: 1000px;
+        }
+
+        .accordion-body {
+            padding: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .accordion-body p {
+            margin-bottom: 1rem;
+        }
+
+        .accordion-body strong {
+            color: var(--marron);
+        }
+
+        .timing {
+            display: inline-block;
+            background: var(--vert);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Vidéo */
+        .video-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Carte Google Maps */
+        .map-container {
+            max-width: 100%;
+            height: 450px;
+            margin: 2rem auto;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Boutons de téléchargement */
+        .download-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .download-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .download-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .download-card h3 {
+            color: var(--marron);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .btn-download {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--vert), var(--orange));
+            color: white;
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(148,193,31,0.3);
+        }
+
+        .btn-download:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(148,193,31,0.5);
+        }
+
+        .btn-download::before {
+            content: '⬇ ';
+            margin-right: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--marron);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        footer a {
+            color: var(--vert);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: var(--orange);
+            text-decoration: underline;
+        }
+
+        .footer-section {
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info {
+            font-size: 1.1rem;
+            line-height: 2;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            header .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .header-info {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            section {
+                padding: 2rem 0;
+            }
+
+            .objectifs-grid,
+            .download-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Accessibilité */
+        a:focus,
+        button:focus,
+        .accordion-header:focus {
+            outline: 3px solid var(--orange);
+            outline-offset: 2px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            header,
+            footer {
+                background: none;
+                color: black;
+            }
+
+            .video-container,
+            .map-container {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo-container">
+                <img src="logo.png" alt="Logo Valeurs & Talents">
+            </div>
+            <h1>Le Courage Managérial</h1>
+            <p class="subtitle">Réconcilier bienveillance et exigence</p>
+            <div class="header-info">
+                <div class="info-item">4 mai 2026</div>
+                <div class="info-item">9h00 – 13h00</div>
+                <div class="info-item">Paris, 12 rue de l'Isly</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Objectifs pédagogiques -->
+    <section id="objectifs">
+        <div class="container">
+            <h2>Objectifs Pédagogiques</h2>
+            <p style="text-align: center; font-size: 1.2rem; max-width: 900px; margin: 0 auto 2rem auto; line-height: 1.8;">
+                À l'issue de cette formation de 4 heures, les participants seront capables de comprendre les concepts clés liés au courage managérial, analyser des situations concrètes illustrant des écarts de posture managériale et adopter une posture d'autorité juste et bienveillante en situation sensible.
+            </p>
+            
+            <div class="objectifs-grid">
+                <div class="objectif-card">
+                    <h3>📚 Comprendre</h3>
+                    <p>Les concepts clés : autorité vs autoritarisme, cadre managérial, légitimité, posture attendue dans la fonction managériale.</p>
+                </div>
+                <div class="objectif-card">
+                    <h3>🔍 Analyser</h3>
+                    <p>Des situations concrètes illustrant des écarts de posture managériale et proposer des alternatives plus courageuses et structurantes.</p>
+                </div>
+                <div class="objectif-card">
+                    <h3>💪 Adopter</h3>
+                    <p>Une posture d'autorité juste et bienveillante en situation sensible, en mobilisant voix, regard et posture corporelle.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programme détaillé -->
+    <section id="programme">
+        <div class="container">
+            <h2>Programme Détaillé</h2>
+            <p style="text-align: center; margin-bottom: 2rem; font-size: 1.1rem;">
+                Une matinée de formation intensive alternant apports théoriques, travail en sous-groupes et mises en situation.
+            </p>
+            
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Introduction : créer le cadre</span>
+                        <span class="icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <span class="timing">⏱ 8h30 – 8h50</span>
+                            <p><strong>Objectif :</strong> Créer un climat de confiance, recueillir les attentes, présenter les objectifs de la formation.</p>
+                            <p><strong>Déroulement :</strong> Présentation croisée des participants, recueil des attentes individuelles et collectives, cadrage des objectifs pédagogiques.</p>
+                            <p><strong>Méthode :</strong> Icebreaker dynamique favorisant les échanges.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Les essentiels du courage managérial</span>
+                        <span class="icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <span class="timing">⏱ 8h50 – 9h30</span>
+                            <p><strong>Objectif :</strong> Comprendre les concepts clés — autorité vs autoritarisme, cadre managérial, légitimité.</p>
+                            <p><strong>Contenus :</strong></p>
+                            <ul style="margin-left: 2rem; line-height: 1.8;">
+                                <li>Les couleurs du manager : bienveillance, exigence et courage</li>
+                                <li>Pyramide de Maslow revisitée : besoins de cadre et de sécurité psychologique</li>
+                                <li>Fiche de poste du manager : rôles et responsabilités</li>
+                                <li>Autorité légitime vs autoritarisme : clarification conceptuelle</li>
+                            </ul>
+                            <p><strong>Méthode :</strong> Exposé structuré avec supports visuels interactifs.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Classe inversée : analyse de situations</span>
+                        <span class="icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <span class="timing">⏱ 9h30 – 10h10</span>
+                            <p><strong>Objectif :</strong> Analyser des situations concrètes et proposer des alternatives courageuses et structurantes.</p>
+                            <p><strong>Déroulement :</strong> Travail en sous-groupes sur des cas pratiques issus du quotidien des managers en cabinet de conseil (consultants en sous-performance, feedbacks masquant des vigilances, difficultés à exiger un effort supplémentaire, gestion de comportements inadaptés).</p>
+                            <p><strong>Méthode :</strong> Pré-lecture de fiches situations + travail collaboratif guidé par une grille d'analyse.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>☕ Pause</span>
+                        <span class="icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <span class="timing">⏱ 10h10 – 10h30</span>
+                            <p>Moment de respiration et d'échanges informels.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Restitution des classes inversées</span>
+                        <span class="icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <span class="timing">⏱ 10h30 – 11h15</span>
+                            <p><strong>Objectif :</strong> Partager les analyses, confronter les points de vue, enrichir par des apports théoriques complémentaires.</p>
+                            <p><strong>Déroulement :</strong> Chaque groupe présente ses analyses et propositions. Le formateur apporte des éclairages, nuances et outils pratiques (grilles décisionnelles, matrices de courage managérial).</p>
+                            <p><strong>Méthode :</strong> Restitution plénière interactive + remise de fiches outils.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Focus sur la posture d'autorité</span>
+                        <span class="icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <span class="timing">⏱ 11h15 – 12h10</span>
+                            <p><strong>Objectif :</strong> Adopter une posture d'autorité juste et bienveillante en mobilisant consciemment voix, regard et gestuelle.</p>
+                            <p><strong>Déroulement :</strong> Travail collectif sur la posture corporelle, le placement de voix, le regard et la présence managériale dans les situations de tension. Mises en situation jouées permettant d'expérimenter différentes postures dans un cadre sécurisé.</p>
+                            <p><strong>Méthode :</strong> Jeux de rôle avec feedback bienveillant et ajustements progressifs.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Conclusion & Mise en action</span>
+                        <span class="icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <span class="timing">⏱ 12h10 – 12h20</span>
+                            <p><strong>Objectif :</strong> Évaluer la formation, ancrer les apprentissages, définir un engagement personnel.</p>
+                            <p><strong>Déroulement :</strong></p>
+                            <ul style="margin-left: 2rem; line-height: 1.8;">
+                                <li>Évaluation à chaud (post-it + formulaire)</li>
+                                <li>Tour de table : un apprentissage clé à retenir</li>
+                                <li>Plan d'action individuel : chaque participant s'engage sur une action concrète à mettre en œuvre dans les 15 jours</li>
+                            </ul>
+                            <p><strong>Méthode :</strong> Déclusion structurée et rituel de clôture.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mot du formateur -->
+    <section id="video">
+        <div class="container">
+            <h2>Mot du Formateur</h2>
+            <p style="text-align: center; margin-bottom: 2rem; font-size: 1.1rem; max-width: 800px; margin-left: auto; margin-right: auto;">
+                Découvrez en vidéo la vision et l'approche pédagogique qui animent cette formation.
+            </p>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/Hn2JYkxklYE?start=11" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen
+                        title="Mot du formateur - Le Courage Managérial">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Localisation -->
+    <section id="localisation">
+        <div class="container">
+            <h2>Lieu de la Formation</h2>
+            <p style="text-align: center; margin-bottom: 2rem; font-size: 1.2rem;">
+                <strong>12 rue de l'Isly, 75008 Paris</strong><br>
+                Formation en présentiel — 4 mai 2026, de 9h00 à 13h00
+            </p>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2624.2876389793916!2d2.322176815674789!3d48.87454647928832!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e66fc4c46c5c0d%3A0x9b6c8b8c8b8c8b8c!2s12%20Rue%20de%20l&#39;Isly%2C%2075008%20Paris!5e0!3m2!1sfr!2sfr!4v1234567890123!5m2!1sfr!2sfr"
+                        allowfullscreen
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Carte du lieu de formation - 12 rue de l'Isly, Paris">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Téléchargements -->
+    <section id="telechargements">
+        <div class="container">
+            <h2>Documents à Télécharger</h2>
+            <div class="download-grid">
+                <div class="download-card">
+                    <h3>📄 Programme détaillé</h3>
+                    <p style="margin-bottom: 1.5rem;">Consultez le programme complet de la formation avec objectifs, contenus et méthodes pédagogiques.</p>
+                    <a href="programme.pdf" class="btn-download" download>Télécharger</a>
+                </div>
+                <div class="download-card">
+                    <h3>📘 Livret stagiaire</h3>
+                    <p style="margin-bottom: 1.5rem;">Accédez au livret stagiaire contenant toutes les informations pratiques et ressources utiles.</p>
+                    <a href="livret-stagiaire.pdf" class="btn-download" download>Télécharger</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-section">
+                <h3>Contact Formateur</h3>
+                <div class="contact-info">
+                    <p>📧 <a href="mailto:mickael.loeuille@gmail.com">mickael.loeuille@gmail.com</a></p>
+                    <p>📞 <a href="tel:+33681255388">06 81 25 53 88</a></p>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Accessibilité & Inclusion</h3>
+                <p>
+                    Nos formations sont accessibles aux personnes en situation de handicap.<br>
+                    Pour toute demande d'adaptation ou d'accompagnement spécifique, consultez notre
+                    <a href="https://www.valeurs-et-talents.fr/qui-sommes-nous/nos-engagements-sur-le-handicap/" target="_blank" rel="noopener noreferrer">
+                        politique d'inclusion et de gestion du handicap
+                    </a>.
+                </p>
+            </div>
+
+            <div class="footer-section" style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.2);">
+                <p>&copy; 2026 Valeurs & Talents | Formation professionnelle continue</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Fonction accordéon
+        function toggleAccordion(element) {
+            const content = element.nextElementSibling;
+            const allHeaders = document.querySelectorAll('.accordion-header');
+            const allContents = document.querySelectorAll('.accordion-content');
+            
+            // Fermer tous les autres accordéons
+            allHeaders.forEach(header => {
+                if (header !== element) {
+                    header.classList.remove('active');
+                }
+            });
+            allContents.forEach(cont => {
+                if (cont !== content) {
+                    cont.classList.remove('active');
+                }
+            });
+            
+            // Toggle l'accordéon cliqué
+            element.classList.toggle('active');
+            content.classList.toggle('active');
+        }
+
+        // Accessibilité clavier pour l'accordéon
+        document.querySelectorAll('.accordion-header').forEach(header => {
+            header.setAttribute('tabindex', '0');
+            header.setAttribute('role', 'button');
+            header.setAttribute('aria-expanded', 'false');
+            
+            header.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleAccordion(this);
+                    this.setAttribute('aria-expanded', 
+                        this.classList.contains('active') ? 'true' : 'false'
+                    );
+                }
+            });
+        });
+    </script>
+</body>
+</html>
